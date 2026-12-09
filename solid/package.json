@@ -1,0 +1,27 @@
+{
+  "name": "500-solid",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "dev:server": "node scripts/dev-server.mjs"
+  },
+  "dependencies": {
+    "@solidjs/router": "^2.0.1",
+    "@solidjs/web": "^2.0.5",
+    "lib": "file:../lib",
+    "solid-js": "^2.0.5"
+  },
+  "devDependencies": {
+    "@solidjs/testing-library": "^1.0.0-rc.2",
+    "@solidjs/vite-plugin": "^3.0.1",
+    "jsdom": "^31.0.1",
+    "vite": "^8.4.2",
+    "vitest": "^5.1.2",
+    "ws": "^8.23.1"
+  }
+}

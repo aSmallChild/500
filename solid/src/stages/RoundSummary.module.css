@@ -1,0 +1,6 @@
+.summary { display: grid; gap: var(--space-3); }
+.verdict { margin: 0; font-size: var(--fs-xl); font-weight: var(--fw-bold); color: var(--c-danger); }
+.verdict[data-made] { color: var(--c-success); }
+.contract { margin: 0; color: var(--c-text-muted); }
+.tricks ol { margin: var(--space-2) 0 0; padding-left: var(--space-5, 1.25rem); font-size: var(--fs-sm); }
+.tricks summary { min-height: var(--hit-min); display: flex; align-items: center; cursor: pointer; }

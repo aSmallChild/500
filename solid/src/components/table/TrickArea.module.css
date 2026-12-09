@@ -1,0 +1,46 @@
+.area {
+    position: absolute;
+    inset: 0;
+    z-index: var(--z-trick);
+}
+
+.play {
+    position: absolute;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-2);
+    translate: -50% -50%;
+    border-radius: var(--radius-md);
+    transition: left var(--dur-base) var(--ease-out), top var(--dur-base) var(--ease-out);
+    animation: arrive var(--dur-base) var(--ease-out);
+}
+
+.play[data-win] { outline: var(--stroke-3) solid var(--c-win); outline-offset: var(--space-2); }
+
+.owner {
+    padding: 0 var(--space-3);
+    background: var(--c-surface);
+    color: var(--c-text);
+    border-radius: var(--radius-pill);
+    font-size: var(--fs-xs);
+}
+
+.empty {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    margin: 0;
+    color: var(--c-text-muted);
+    font-size: var(--fs-md);
+    text-align: center;
+}
+
+@keyframes arrive {
+    from { opacity: 0; scale: 0.9; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .play { animation: none; transition: none; }
+}

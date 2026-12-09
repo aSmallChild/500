@@ -1,0 +1,11 @@
+.gameOver { display: grid; gap: var(--space-4); max-width: 720px; margin: 0 auto; padding: var(--space-4); background: var(--c-surface); color: var(--c-text); border-radius: var(--radius-lg); }
+.title { margin: 0; font-size: var(--fs-2xl); }
+.winner { margin: 0; font-size: var(--fs-xl); font-weight: var(--fw-bold); color: var(--c-turn); }
+.winner[data-me] { animation: cheer var(--dur-slow) var(--ease-spring, ease-out) 1; }
+.history table { width: 100%; border-collapse: collapse; font-size: var(--fs-sm); }
+.history th, .history td { padding: var(--space-1) var(--space-2); text-align: right; border-top: var(--stroke-1) solid var(--c-border-soft); }
+.history th:first-child { text-align: left; }
+.history summary { min-height: var(--hit-min); display: flex; align-items: center; cursor: pointer; }
+.actions { display: flex; gap: var(--space-3); flex-wrap: wrap; }
+
+@keyframes cheer { 50% { transform: scale(1.06); } }

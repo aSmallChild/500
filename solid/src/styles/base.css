@@ -1,0 +1,78 @@
+/* Base styles. Tokens come from tokens.css, which must be imported first. */
+*, *::before, *::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+    margin: 0;
+    background: var(--c-bg);
+    color: var(--c-text);
+    font-family: var(--font-ui);
+    font-size: var(--fs-md);
+    line-height: var(--lh-body);
+}
+
+h1, h2, h3 { line-height: var(--lh-tight); }
+
+a { color: var(--c-text-link); }
+
+:focus-visible {
+    outline: var(--stroke-2) solid var(--c-focus);
+    outline-offset: 2px;
+}
+
+button, input, select { font: inherit; color: inherit; }
+
+input, select {
+    min-height: var(--hit-min);
+    padding: 0 var(--space-4);
+    background: var(--c-surface);
+    border: var(--stroke-1) solid var(--c-border);
+    border-radius: var(--radius-sm);
+}
+
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+}
+
+@media (forced-colors: active) {
+    :focus-visible { outline-color: Highlight; }
+}
+
+/* Page layout helpers used by the routes. */
+.page { padding: var(--space-5); }
+
+.page-center {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-3);
+}
+
+.menu {
+    display: flex;
+    flex-direction: column;
+    width: 12rem;
+    gap: var(--space-3);
+}
+
+.game-header {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: var(--space-5);
+}
+
+.error { color: var(--c-danger); }
+.score-positive { color: var(--c-success); }
+.score-negative { color: var(--c-danger); }
+.current-player { font-weight: var(--fw-bold); color: var(--c-turn); }

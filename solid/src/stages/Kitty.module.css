@@ -1,0 +1,13 @@
+.kitty { display: grid; gap: var(--space-4); align-content: start; }
+.title { margin: 0; font-size: var(--fs-lg); }
+.zone { display: grid; gap: var(--space-2); }
+.zone h3 { margin: 0; font-size: var(--fs-md); color: var(--c-text-muted); }
+.kittyZone { height: clamp(7rem, 22vh, 11rem); background: var(--c-surface-2); border-radius: var(--radius-md); }
+.handZone { height: clamp(8rem, 28vh, 14rem); }
+.waiting { display: grid; justify-items: center; gap: var(--space-3); padding: var(--space-5); }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-4); }
+.status { margin: 0; font-size: var(--fs-md); }
+.status[data-over] { color: var(--c-warning); }
+.status[data-ready] { color: var(--c-success); }
+.muted { margin: var(--space-4); color: var(--c-text-muted); }
+.error { margin: 0; color: var(--c-danger); }

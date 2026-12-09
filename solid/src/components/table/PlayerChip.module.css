@@ -1,0 +1,65 @@
+.chip {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    min-height: var(--hit-comfort);
+    min-width: 0;
+    padding: var(--space-2) var(--space-4) var(--space-2) var(--space-2);
+    background: var(--c-surface);
+    color: var(--c-text);
+    border: var(--stroke-2) solid var(--c-border);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-2);
+    transition: border-color var(--dur-fast);
+}
+
+.chip[data-turn] { border-color: var(--c-turn); }
+.chip[data-offline] { color: var(--c-text-muted); }
+.chip[data-compact] { flex-direction: column; gap: var(--space-1); padding: var(--space-2); text-align: center; }
+
+.avatar {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: var(--c-surface-2);
+    border: var(--stroke-1) solid var(--c-border);
+    font-size: var(--fs-xs);
+    font-weight: var(--fw-bold);
+}
+
+.text { display: flex; flex-direction: column; min-width: 0; font-size: var(--fs-sm); }
+.chip[data-compact] .text { align-items: center; }
+
+.name {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-weight: var(--fw-semibold);
+}
+
+.badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    color: var(--c-text-muted);
+    font-size: var(--fs-xs);
+}
+
+.team[data-team='A'] { color: var(--c-team-a); }
+.team[data-team='B'] { color: var(--c-team-b); }
+.team[data-team='C'] { color: var(--c-team-c); }
+.team { font-weight: var(--fw-bold); }
+
+.declarer { color: var(--c-text); }
+.presence { color: var(--c-presence-off); }
+.presence[data-online] { color: var(--c-presence-on); }
+.ready { color: var(--c-success); font-weight: var(--fw-semibold); }
+.trailing { font-size: var(--fs-sm); }
+
+@media (forced-colors: active) {
+    .chip { border-color: CanvasText; }
+    .chip[data-turn] { border-color: Highlight; }
+}

@@ -1,0 +1,32 @@
+.banner {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-3);
+    min-height: var(--hit-min);
+    padding: var(--space-2) var(--space-5);
+    background: var(--c-surface);
+    color: var(--c-text);
+    border: var(--stroke-2) solid var(--c-border);
+    border-radius: var(--radius-md);
+    font-size: var(--fs-lg);
+    transition: border-color var(--dur-fast);
+}
+
+.banner[data-kind='yourTurn'] {
+    border-color: var(--c-turn);
+    font-weight: var(--fw-bold);
+}
+
+.banner[data-kind='waitingOffline'] { border-color: var(--c-warning); }
+
+.stage {
+    color: var(--c-text-muted);
+    font-size: var(--fs-sm);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+@media (forced-colors: active) {
+    .banner[data-kind='yourTurn'] { border-color: Highlight; }
+}

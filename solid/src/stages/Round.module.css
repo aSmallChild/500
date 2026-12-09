@@ -1,0 +1,46 @@
+.round {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    height: 100%;
+    min-height: 0;
+}
+
+.hud {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-4);
+    flex-wrap: wrap;
+}
+
+.contract { margin: 0; font-size: var(--fs-md); }
+.bid { font-weight: bold; }
+.trump {
+    margin-left: var(--space-3);
+    padding: 0 var(--space-3);
+    background: var(--card-face-pure);
+    border-radius: var(--radius-pill);
+    font-size: var(--fs-lg);
+}
+.hudActions { display: flex; gap: var(--space-3); }
+
+.tableWrap { flex: 1; min-height: 0; }
+
+.dock { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-3); width: 100%; justify-items: center; }
+.handZone { width: 100%; height: clamp(7rem, 22vh, 14rem); }
+
+.dropZone { position: absolute; inset: 0; }
+
+.revealed {
+    position: absolute;
+    top: 0;
+    right: 0;
+    z-index: var(--z-trick);
+    display: grid;
+    justify-items: center;
+    gap: var(--space-2);
+}
+
+.error { margin: 0; color: var(--c-danger); font-size: var(--fs-sm); }
+.muted { margin: 0; color: var(--c-text-muted); }

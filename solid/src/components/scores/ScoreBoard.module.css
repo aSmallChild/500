@@ -1,0 +1,20 @@
+.board { display: grid; gap: var(--space-3); color: var(--c-text); }
+.table { width: 100%; border-collapse: collapse; font-size: var(--fs-md); }
+.table th { text-align: left; font-size: var(--fs-sm); color: var(--c-text-muted); padding: var(--space-2); }
+.table td { padding: var(--space-2); border-top: var(--stroke-1) solid var(--c-border-soft); vertical-align: middle; }
+.table tbody th { font-size: var(--fs-md); color: var(--c-text); border-top: var(--stroke-1) solid var(--c-border-soft); }
+.num { text-align: right; font-variant-numeric: tabular-nums; }
+.table th.num { text-align: right; }
+.total { font-size: var(--fs-xl); font-weight: var(--fw-bold); }
+.positive { color: var(--c-success); }
+.negative { color: var(--c-danger); }
+.team { font-weight: var(--fw-bold); }
+.team[data-team='A'] { color: var(--c-team-a); }
+.team[data-team='B'] { color: var(--c-team-b); }
+.team[data-team='C'] { color: var(--c-team-c); }
+.bar { position: relative; height: 8px; background: var(--c-surface-2); border: var(--stroke-1) solid var(--c-border-soft); border-radius: 4px; margin-top: var(--space-1); }
+.fill { position: absolute; inset: 0 auto 0 0; background: var(--c-accent); border-radius: 3px; transition: width var(--dur-slow); }
+.peg { position: absolute; top: -3px; bottom: -3px; width: 2px; background: var(--c-text); }
+.note { font-size: var(--fs-sm); color: var(--c-text-muted); margin: 0; }
+.chip { display: flex; gap: var(--space-4); flex-wrap: wrap; font-size: var(--fs-md); }
+.chip b { font-size: var(--fs-lg); }

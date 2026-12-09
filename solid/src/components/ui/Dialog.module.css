@@ -1,0 +1,70 @@
+.root {
+    position: fixed;
+    inset: 0;
+    z-index: var(--z-sheet);
+    display: grid;
+    padding: var(--safe-t) var(--safe-r) var(--safe-b) var(--safe-l);
+}
+
+.root[data-placement='center'] { place-items: center; }
+.root[data-placement='bottom'] { align-items: end; justify-items: center; }
+.root[data-placement='right'] { justify-items: end; }
+
+.scrim {
+    position: absolute;
+    inset: 0;
+    background: var(--c-scrim);
+}
+
+/* A non-modal dialog does not dim or block the page behind it. */
+.root:not([data-modal]) { pointer-events: none; }
+.root:not([data-modal]) .scrim { background: transparent; pointer-events: none; }
+.root:not([data-modal]) .panel { pointer-events: auto; }
+
+.panel {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+    max-width: min(32rem, 100%);
+    max-height: 100%;
+    overflow: auto;
+    padding: var(--space-5);
+    background: var(--c-surface);
+    color: var(--c-text);
+    border: var(--stroke-1) solid var(--c-border-soft);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-4);
+    animation: enter var(--dur-slow) var(--ease-out);
+}
+
+.root[data-placement='bottom'] .panel {
+    width: 100%;
+    border-bottom-left-radius: 0;
+    border-bottom-right-radius: 0;
+}
+
+.root[data-placement='right'] .panel {
+    height: 100%;
+    border-radius: var(--radius-lg) 0 0 var(--radius-lg);
+}
+
+.handle {
+    align-self: center;
+    width: 48px;
+    height: var(--space-2);
+    border-radius: var(--radius-pill);
+    background: var(--c-border);
+}
+
+.title { margin: 0; font-size: var(--fs-xl); }
+.body { font-size: var(--fs-md); }
+.footer { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: var(--space-3); }
+
+@keyframes enter {
+    from { opacity: 0; transform: translateY(var(--space-4)); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .panel { animation: none; }
+}

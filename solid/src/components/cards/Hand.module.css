@@ -1,0 +1,83 @@
+/* The hand fills the zone its parent gives it; the zone's size is what layoutHand measures. */
+.hand {
+    --card-h: calc(var(--card-w) * 1.4);
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    touch-action: none; /* pointer events own the gestures (tap, scrub, drag up) */
+}
+
+.hand[data-scroll] {
+    overflow-x: auto;
+    scroll-snap-type: x proximity;
+    touch-action: pan-x; /* native horizontal scrolling; scrub and drag are off in this mode */
+    mask-image: linear-gradient(to right, transparent 0, #000 16px, #000 calc(100% - 16px), transparent 100%);
+}
+
+.sizer {
+    position: relative;
+    flex: none;
+    margin-inline: auto;
+}
+
+.item {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: var(--card-w);
+    height: var(--card-h);
+    translate: var(--x) var(--y);
+    z-index: calc(var(--z-hand) + var(--z));
+    border-radius: calc(var(--card-w) * var(--radius-card));
+    cursor: default;
+    outline-offset: 2px;
+    transform: translate(var(--dx, 0px), var(--dy, 0px));
+    transition: translate var(--dur-base) var(--ease-out), transform var(--dur-fast) var(--ease-spring);
+    scroll-snap-align: center;
+}
+
+.item[data-actionable] { cursor: pointer; }
+
+/* Legal cards on my turn are raised by 6% of the card height. */
+.item[data-legal] { transform: translate(var(--dx, 0px), calc(var(--card-h) * var(--lift-playable))); }
+
+@media (hover: hover) {
+    .item[data-actionable]:hover { transform: translate(var(--dx, 0px), calc(var(--card-h) * var(--lift-playable) * 0.5)); }
+}
+
+.item[data-lifted] {
+    transform: translate(var(--dx, 0px), calc(var(--card-h) * var(--lift-selected)));
+    z-index: calc(var(--z-hand) + 500);
+}
+
+.item:focus-visible {
+    z-index: calc(var(--z-hand) + 400);
+    outline: var(--stroke-3) solid var(--c-focus);
+}
+
+.item[data-dragging] {
+    transform: translate(var(--dx), var(--dy)) scale(1.06);
+    z-index: var(--z-dragging);
+    transition: none;
+    cursor: grabbing;
+}
+
+.item[data-dragging] > * { box-shadow: var(--shadow-3); }
+
+.hand[data-empty]::after {
+    content: '';
+    align-self: center;
+    margin-inline: auto;
+    width: 56px;
+    height: 78px;
+    border: var(--stroke-2) dashed var(--c-border-soft);
+    border-radius: var(--radius-sm);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .item { transition: none; }
+}
+:root[data-motion="reduce"] .item { transition: none; }

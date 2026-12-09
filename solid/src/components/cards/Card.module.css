@@ -1,0 +1,111 @@
+/* One card. --w is the card width; everything inside scales from it (the face is a 250x350 SVG). */
+.card {
+    --h: calc(var(--w) * 1.4);
+    position: relative;
+    display: block;
+    flex: none;
+    width: var(--w);
+    height: var(--h);
+    overflow: hidden;
+    border: var(--stroke-1) solid var(--card-edge);
+    border-radius: calc(var(--w) * var(--radius-card));
+    background: var(--card-face);
+    box-shadow: var(--shadow-1);
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+.face { display: block; width: 100%; height: 100%; }
+
+.rail { fill: var(--tint); }
+.suit, .emblemText { fill: var(--ink); }
+.rank {
+    fill: var(--ink);
+    font: 700 75px var(--font-card);
+    letter-spacing: -0.04em;
+    font-variant-numeric: tabular-nums;
+}
+.emblemText { font: 700 90px var(--font-card); }
+.frame { fill: none; stroke: var(--ink); stroke-width: 5; }
+.hatchField { fill: var(--ink); opacity: 0.06; }
+.jokerWord { fill: var(--ink); font: 700 32px var(--font-card); letter-spacing: 0.08em; }
+.asChip rect { fill: var(--ink); }
+.asChip text { fill: var(--card-face); font: 700 26px var(--font-card); }
+.chipSuit { fill: var(--card-face); }
+
+/* Back: lattice plus a centre badge. No suit or rank information. */
+.back {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    background-color: var(--card-back);
+    background-image:
+        repeating-linear-gradient(45deg, transparent 0 calc(var(--w) * 0.0675), color-mix(in srgb, var(--card-back-ink) 20%, transparent) calc(var(--w) * 0.0675) calc(var(--w) * 0.0715)),
+        repeating-linear-gradient(-45deg, transparent 0 calc(var(--w) * 0.0675), color-mix(in srgb, var(--card-back-ink) 20%, transparent) calc(var(--w) * 0.0675) calc(var(--w) * 0.0715));
+}
+.badge {
+    padding: 0 calc(var(--w) * 0.08);
+    border-radius: 999px;
+    background: var(--card-back);
+    color: var(--card-back-ink);
+    border: 1px solid var(--card-back-ink);
+    font: 700 calc(var(--w) * 0.22) / 1.5 var(--font-card);
+}
+
+/* States. Overlays only cover the field, never the index rail. */
+.hatch {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 33.6%;
+    right: 0;
+    background: var(--card-hatch);
+    pointer-events: none;
+}
+.card[data-illegal], .card[data-disabled] { border-style: dashed; }
+
+.legalBar {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 3px;
+    background: var(--c-turn);
+}
+
+.badgeSel, .badgeWin {
+    position: absolute;
+    display: grid;
+    place-items: center;
+    width: calc(var(--w) * 0.2);
+    height: calc(var(--w) * 0.2);
+    border-radius: 50%;
+    font: 700 calc(var(--w) * 0.14) / 1 var(--font-ui);
+}
+.badgeSel { top: 4%; right: 4%; background: var(--c-focus); color: var(--c-bg); }
+.badgeWin { bottom: 4%; right: 4%; background: var(--c-win); color: var(--c-bg); }
+
+.tag {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    padding: 1px 0;
+    background: var(--c-danger);
+    color: var(--c-bg);
+    font: 700 calc(var(--w) * 0.12) / 1.3 var(--font-ui);
+    text-align: center;
+}
+
+.card[data-selected] { box-shadow: var(--shadow-3), 0 0 0 3px var(--card-selected-ring); }
+.card[data-winning] { box-shadow: var(--shadow-2), 0 0 0 3px var(--c-win); }
+.card[data-last-played] { box-shadow: var(--shadow-2), 0 0 0 2px var(--c-text); }
+.card[data-revealed] { box-shadow: var(--shadow-2), 0 0 0 2px var(--c-danger); }
+.card[data-dragging] { box-shadow: var(--shadow-3); }
+.card[data-focused] { box-shadow: var(--shadow-2), 0 0 0 3px var(--c-focus); }
+
+@media (forced-colors: active) {
+    .card { border-color: CanvasText; }
+    .hatch { background: none; }
+}

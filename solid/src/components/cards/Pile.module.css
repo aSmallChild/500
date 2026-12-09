@@ -1,0 +1,29 @@
+.pile {
+    display: inline-flex;
+    align-items: flex-end;
+    gap: var(--space-2);
+}
+
+/* Width grows by one step per extra visible back; each slot is stacked at left: i * step. */
+.stack {
+    position: relative;
+    display: grid;
+    width: calc(var(--w) + var(--n) * var(--step));
+}
+
+.slot {
+    grid-area: 1 / 1;
+    translate: calc(var(--i) * var(--step)) 0;
+    width: max-content;
+}
+
+.count {
+    padding: 0 var(--space-3);
+    background: var(--c-surface);
+    color: var(--c-text);
+    border-radius: var(--radius-pill);
+    font-size: var(--fs-sm);
+    font-weight: var(--fw-bold);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
