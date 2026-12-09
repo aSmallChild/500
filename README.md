@@ -1,3 +1,7 @@
+# 500
+
+The client is in `solid/`. See [solid/README.md](solid/README.md) to run it locally with a game server.
+
 # Vscode
 
 ## Running debugger
